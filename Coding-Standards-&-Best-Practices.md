@@ -2,7 +2,7 @@
 
 Python code should follow the pyCodeStyle format and the pyLint linting rules
 
-Spacing: 2 spaces per new line
+Spacing: 4 spaces per new line
 
 ## Best Practices
 
