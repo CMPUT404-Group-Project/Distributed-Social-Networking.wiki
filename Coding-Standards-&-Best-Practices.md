@@ -10,7 +10,7 @@ Spacing: 4 spaces per new line
 
 * Multiple branches are allowed for a single ticket
 
-* Branch name should contain the Issue ticket number as well as a brief description of the ticket: e.g. /BCKND-123_new_feature
+* Branch name should contain the Issue ticket number as well as a brief description of the ticket: e.g. BCKND/123_new_feature
 
 * Pull requests require at least 1 approval by someone other than the authoring developer
 
