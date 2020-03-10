@@ -375,7 +375,7 @@ Getting a list of all Posts visible for the currently authenticated user can be 
 ```
 
 ## Getting the posts of a specific author -- /api/author/<author_uuid>/posts
-Sending a GET request to `/api/author/<author_uuid>/posts` will return the posts created by the specified author that you are currently authorized to see. Auth is done via HTTP Basic Auth, using displayName and password of an author. If no auth is added, a list of the author's publicly available posts will be returned.
+Sending a GET request to `/api/author/<author_uuid>/posts` will return the posts created by the specified author that you are currently authorized to see. Auth is done via HTTP Basic Auth, using displayName and password of an author. If no auth is added, a list of the author's publicly available posts will be returned. In the example below, I am authenticated as the user with the ID `https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf`
 ```
 {
     "query": "posts",
@@ -443,3 +443,37 @@ Sending a GET request to `/api/author/<author_uuid>/posts` will return the posts
     ]
 }
 ```
+## Getting the friends of an Author -- /api/author/<author_uuid>/friends
+Sending a GET request to `/api/author/<author_uuid>/friends` will retrieve a list of all of the specified author's friends:
+```
+{
+    "query": "friends",
+    "authors": [
+        "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf"
+    ]
+}
+```
+You can also send a POST to check which in a list of people are friends of an author. For example, sending
+
+```
+{
+	"query":"friends",
+	"author":"http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+	"authors": [
+	    "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+	    "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
+
+        ]
+}
+```
+returns the following along with a 200 OK response code
+```
+{
+    "query": "friends",
+    "author": "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+    "authors": [
+        "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
+    ]
+}
+```
+indicating only one of the authors that was asked about was friends with the specified author.
