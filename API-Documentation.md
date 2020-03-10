@@ -1,6 +1,6 @@
 # Posts
 
-## Getting Posts
+## Getting Public Posts -- /api/posts
 Making a GET request to `/api/posts` will return a JSON object containing a list of all publicly available Posts on the server. Making a GET request to `api/posts/<post_id>` will return a JSON object with the same formatted list containing that one Post. Requests can contain `size` and `page` parameters and will paginate the results appropriately.
 ```
 {
@@ -95,7 +95,7 @@ Making a GET request to `/api/posts` will return a JSON object containing a list
     ]
 }
 ```
-## Creating Posts
+## Creating Posts -- /api/posts/<post_id>
 Posts can be created with a POST to `/api/posts/<post_id>`. This post will be given the `<post_id>` in the URL, which must be a valid UUID. Posts must be sent via JSON with the following format:
 ```
 {
@@ -141,7 +141,7 @@ If an attempt to POST the Post to an existing Post URI is made, it will return t
 ```
 Updates to a Post can be made via PUT. If there are issues validating the post or the POST body is not properly formatted, a 400 status code and a similar JSON response are sent.
 
-## Updating Posts
+## Updating Posts -- /api/posts/<post_id>
 Posts can be updated via a PUT to `/api/posts/<post_id>`. It requires a JSON object with similar formatting to the above:
 ```
 {
@@ -188,7 +188,7 @@ If the validation fails or the PUT body is not parseable, it returns a response 
 
 # Comments
 
-## Getting Comments
+## Getting Comments -- /api/posts/<post_id>/comments
 Making a GET request to `/api/posts/<post_id>/comments` returns a list of all comments of that Post. Like getting the list of posts, pagination is supported via `page` and `size` URL parameters.
 ```
 {
@@ -238,7 +238,7 @@ Making a GET request to `/api/posts/<post_id>/comments` returns a list of all co
     ]
 }
 ```
-## Adding Comments
+## Adding Comments -- /api/posts/<post_id>/comments
 Comments can be added to a post via a POST request sent to `/api/posts/<post_id>/comments`. The JSON in the request body must be in the following format:
 ```
 {
@@ -277,3 +277,169 @@ If the specified ID already exists, the server sends this response along with a 
 }
 ```
 Similar responses with a 400 status code are sent if validation of the comment fails, or if the request body cannot be parsed.
+
+## Getting all Posts visible for a current user -- /api/author/posts
+Getting a list of all Posts visible for the currently authenticated user can be done by sending a GET request to `/api/author/posts`. Authentication is done currently by HTTP Basic Auth, using an author's displayName and password to log in (like on the site). If properly authenticated, it will return a list of all public posts on the server, all posts made by the author that has authenticated, and any posts marked as private but shared with the author. If the user is not authenticated, we return a list of public posts. This is formatted the same as `/api/posts`.
+```
+{
+    "query": "posts",
+    "count": 12,
+    "size": "2",
+    "next": "http://127.0.0.1:8001/api/author/posts?size=2&page=1",
+    "posts": [
+        {
+            "title": "This one was made via a post!",
+            "source": "http://google.com/fakeurl",
+            "origin": "http://google.com/origin-of-post",
+            "description": "This post is about cheese",
+            "contentType": "text/plain",
+            "content": "Wow what an amazing and insightful post this is",
+            "author": {
+                "id": "e078371297894d2ea477c121a1f1d21d",
+                "host": "https://dsnfof.herokuapp.com/",
+                "displayName": "newauthor",
+                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "github": ""
+            },
+            "categories": [
+                "first",
+                "second"
+            ],
+            "published": "2020-03-06T23:07:07+0000",
+            "visibility": "PUBLIC",
+            "id": "fcc7d734-23c7-43f6-b42d-726af78938b4",
+            "visibleTo": [],
+            "unlisted": false,
+            "size": "2",
+            "count": 4,
+            "next": "http://127.0.0.1:8001/api/posts/fcc7d734-23c7-43f6-b42d-726af78938b4/comments",
+            "comments": [
+                {
+                    "author": {
+                        "id": "e078371297894d2ea477c121a1f1d21d",
+                        "host": "https://dsnfof.herokuapp.com/",
+                        "displayName": "newauthor",
+                        "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                        "github": ""
+                    },
+                    "comment": "Sick Olde English",
+                    "contentType": "text/markdown",
+                    "published": "2020-03-06T23:15:19+0000",
+                    "id": "de305d54-75b4-431b-adb2-eb6b9e546011"
+                },
+                {
+                    "author": {
+                        "id": "e078371297894d2ea477c121a1f1d21d",
+                        "host": "https://dsnfof.herokuapp.com/",
+                        "displayName": "newauthor",
+                        "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                        "github": ""
+                    },
+                    "comment": "Sick Olde English",
+                    "contentType": "text/markdown",
+                    "published": "2020-03-06T23:11:21+0000",
+                    "id": "de305d54-75b4-431b-adb2-eb6b9e546012"
+                }
+            ]
+        },
+        {
+            "title": "This one was made via a post!",
+            "source": "http://google.com/fakeurl",
+            "origin": "http://google.com/origin-of-post",
+            "description": "This post is about cheese",
+            "contentType": "text/plain",
+            "content": "Wow what an amazing and insightful post this is",
+            "author": {
+                "id": "e078371297894d2ea477c121a1f1d21d",
+                "host": "https://dsnfof.herokuapp.com/",
+                "displayName": "newauthor",
+                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "github": ""
+            },
+            "categories": [
+                "first",
+                "second"
+            ],
+            "published": "2020-03-06T23:04:33+0000",
+            "visibility": "PUBLIC",
+            "id": "fcc7d734-23c7-43f6-b42d-726af78938bd",
+            "visibleTo": [],
+            "unlisted": false,
+            "size": "2",
+            "count": 0,
+            "next": "http://127.0.0.1:8001/api/posts/fcc7d734-23c7-43f6-b42d-726af78938bd/comments",
+            "comments": []
+        }
+    ]
+}
+```
+
+## Getting the posts of a specific author -- /api/author/<author_uuid>/posts
+Sending a GET request to `/api/author/<author_uuid>/posts` will return the posts created by the specified author that you are currently authorized to see. Auth is done via HTTP Basic Auth, using displayName and password of an author. If no auth is added, a list of the author's publicly available posts will be returned.
+```
+{
+    "query": "posts",
+    "count": 2,
+    "size": 50,
+    "posts": [
+        {
+            "title": "Jim's Private Post",
+            "source": "http://google.com",
+            "origin": "http://newsource.com",
+            "description": "This one is private",
+            "contentType": "text/plain",
+            "content": "Private post contents",
+            "author": {
+                "id": "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "JimAuthorson",
+                "url": "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c",
+                "github": ""
+            },
+            "categories": [
+                "jim",
+                "authorson"
+            ],
+            "published": "2020-03-10T00:37:48+0000",
+            "visibility": "PRIVATE",
+            "id": "74d60150-c901-44fc-a7e0-cab9258d79c3",
+            "visibleTo": [
+                "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf"
+            ],
+            "unlisted": false,
+            "size": 50,
+            "count": 0,
+            "next": "http://127.0.0.1:8001/api/posts/74d60150-c901-44fc-a7e0-cab9258d79c3/comments",
+            "comments": []
+        },
+        {
+            "title": "Jim's Public Post",
+            "source": "http://google.com",
+            "origin": "http://newsource.com",
+            "description": "This one is a public post by Jim",
+            "contentType": "text/plain",
+            "content": "This is the content of the post.",
+            "author": {
+                "id": "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "JimAuthorson",
+                "url": "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c",
+                "github": ""
+            },
+            "categories": [
+                "jim",
+                "authorson"
+            ],
+            "published": "2020-03-10T00:37:14+0000",
+            "visibility": "PUBLIC",
+            "id": "737b6661-3af2-4824-9d2d-b3d5ab922278",
+            "visibleTo": [],
+            "unlisted": false,
+            "size": 50,
+            "count": 0,
+            "next": "http://127.0.0.1:8001/api/posts/737b6661-3af2-4824-9d2d-b3d5ab922278/comments",
+            "comments": []
+        }
+    ]
+}
+```
