@@ -17,3 +17,6 @@ Ken Li
 
 ## Coding Standards & Best Practices
 See [Coding Standards & Best Practices](https://github.com/CMPUT404-Group-Project/Distributed-Social-Networking/wiki/Coding-Standards-&-Best-Practices)
+
+## API Documentation 
+See [API Documentation](https://github.com/CMPUT404-Group-Project/Distributed-Social-Networking/wiki/API-Documentation)
