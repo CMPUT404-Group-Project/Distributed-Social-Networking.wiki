@@ -185,100 +185,7 @@ If the validation fails or the PUT body is not parseable, it returns a response 
     "message": "Body is incorrectly formatted."
 }
 ```
-
-# Comments
-
-## Getting Comments -- /api/posts/<post_id>/comments
-Making a GET request to `/api/posts/<post_id>/comments` returns a list of all comments of that Post. Like getting the list of posts, pagination is supported via `page` and `size` URL parameters.
-```
-{
-    "query": "comments",
-    "count": 3,
-    "size": 50,
-    "comments": [
-        {
-            "author": {
-                "id": "e078371297894d2ea477c121a1f1d21d",
-                "host": "https://dsnfof.herokuapp.com/",
-                "displayName": "newauthor",
-                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
-                "github": ""
-            },
-            "comment": "Sick Olde English",
-            "contentType": "text/markdown",
-            "published": "2020-03-06T23:11:21+0000",
-            "id": "de305d54-75b4-431b-adb2-eb6b9e546012"
-        },
-        {
-            "author": {
-                "id": "e078371297894d2ea477c121a1f1d21d",
-                "host": "https://dsnfof.herokuapp.com/",
-                "displayName": "newauthor",
-                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
-                "github": ""
-            },
-            "comment": "Sick Olde English",
-            "contentType": "text/markdown",
-            "published": "2020-03-06T23:15:19+0000",
-            "id": "de305d54-75b4-431b-adb2-eb6b9e546011"
-        },
-        {
-            "author": {
-                "id": "e078371297894d2ea477c121a1f1d21d",
-                "host": "https://dsnfof.herokuapp.com/",
-                "displayName": "newauthor",
-                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
-                "github": ""
-            },
-            "comment": "Sick Olde English",
-            "contentType": "text/markdown",
-            "published": "2015-03-09T13:07:04+0000",
-            "id": "de305d54-75b4-431b-adb2-eb6b9e546022"
-        }
-    ]
-}
-```
-## Adding Comments -- /api/posts/<post_id>/comments
-Comments can be added to a post via a POST request sent to `/api/posts/<post_id>/comments`. The JSON in the request body must be in the following format:
-```
-{
-	"query": "addComment",
-	"post":"http://whereitcamefrom.com/posts/zzzzz",
-	"comment":{
-	    "author": {
-                "id": "e078371297894d2ea477c121a1f1d21d",
-                "host": "https://dsnfof.herokuapp.com/",
-                "displayName": "newauthor",
-                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
-                "github": ""
-            },
-	   "comment":"Sick Olde English",
-	   "contentType":"text/markdown",
-	   "published":"2015-03-09T13:07:04+00:00",
-	   "id":"de305d54-75b4-431b-adb2-eb6b9e546013"
-	}
-}
-```
-
-If the POST is successful, the server sends this response along with a 201 status code:
-```
-{
-    "query": "addComment",
-    "success": true,
-    "message": "Comment Added"
-}
-```
-If the specified ID already exists, the server sends this response along with a 403 status code:
-```
-{
-    "query": "addComment",
-    "success": false,
-    "message": "Comment ID already exists."
-}
-```
-Similar responses with a 400 status code are sent if validation of the comment fails, or if the request body cannot be parsed.
-
-## Getting all Posts visible for a current user -- /api/author/posts
+## Getting all Posts visible for the authenticated user -- /api/author/posts
 Getting a list of all Posts visible for the currently authenticated user can be done by sending a GET request to `/api/author/posts`. Authentication is done currently by HTTP Basic Auth, using an author's displayName and password to log in (like on the site). If properly authenticated, it will return a list of all public posts on the server, all posts made by the author that has authenticated, and any posts marked as private but shared with the author. If the user is not authenticated, we return a list of public posts. This is formatted the same as `/api/posts`.
 ```
 {
@@ -443,6 +350,99 @@ Sending a GET request to `/api/author/<author_uuid>/posts` will return the posts
     ]
 }
 ```
+# Comments
+
+## Getting Comments -- /api/posts/<post_id>/comments
+Making a GET request to `/api/posts/<post_id>/comments` returns a list of all comments of that Post. Like getting the list of posts, pagination is supported via `page` and `size` URL parameters.
+```
+{
+    "query": "comments",
+    "count": 3,
+    "size": 50,
+    "comments": [
+        {
+            "author": {
+                "id": "e078371297894d2ea477c121a1f1d21d",
+                "host": "https://dsnfof.herokuapp.com/",
+                "displayName": "newauthor",
+                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "github": ""
+            },
+            "comment": "Sick Olde English",
+            "contentType": "text/markdown",
+            "published": "2020-03-06T23:11:21+0000",
+            "id": "de305d54-75b4-431b-adb2-eb6b9e546012"
+        },
+        {
+            "author": {
+                "id": "e078371297894d2ea477c121a1f1d21d",
+                "host": "https://dsnfof.herokuapp.com/",
+                "displayName": "newauthor",
+                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "github": ""
+            },
+            "comment": "Sick Olde English",
+            "contentType": "text/markdown",
+            "published": "2020-03-06T23:15:19+0000",
+            "id": "de305d54-75b4-431b-adb2-eb6b9e546011"
+        },
+        {
+            "author": {
+                "id": "e078371297894d2ea477c121a1f1d21d",
+                "host": "https://dsnfof.herokuapp.com/",
+                "displayName": "newauthor",
+                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "github": ""
+            },
+            "comment": "Sick Olde English",
+            "contentType": "text/markdown",
+            "published": "2015-03-09T13:07:04+0000",
+            "id": "de305d54-75b4-431b-adb2-eb6b9e546022"
+        }
+    ]
+}
+```
+## Adding Comments -- /api/posts/<post_id>/comments
+Comments can be added to a post via a POST request sent to `/api/posts/<post_id>/comments`. The JSON in the request body must be in the following format:
+```
+{
+	"query": "addComment",
+	"post":"http://whereitcamefrom.com/posts/zzzzz",
+	"comment":{
+	    "author": {
+                "id": "e078371297894d2ea477c121a1f1d21d",
+                "host": "https://dsnfof.herokuapp.com/",
+                "displayName": "newauthor",
+                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "github": ""
+            },
+	   "comment":"Sick Olde English",
+	   "contentType":"text/markdown",
+	   "published":"2015-03-09T13:07:04+00:00",
+	   "id":"de305d54-75b4-431b-adb2-eb6b9e546013"
+	}
+}
+```
+
+If the POST is successful, the server sends this response along with a 201 status code:
+```
+{
+    "query": "addComment",
+    "success": true,
+    "message": "Comment Added"
+}
+```
+If the specified ID already exists, the server sends this response along with a 403 status code:
+```
+{
+    "query": "addComment",
+    "success": false,
+    "message": "Comment ID already exists."
+}
+```
+Similar responses with a 400 status code are sent if validation of the comment fails, or if the request body cannot be parsed.
+
+# Friends
 ## Getting the friends of an Author -- /api/author/<author_uuid>/friends
 Sending a GET request to `/api/author/<author_uuid>/friends` will retrieve a list of all of the specified author's friends:
 ```
