@@ -185,6 +185,17 @@ If the validation fails or the PUT body is not parseable, it returns a response 
     "message": "Body is incorrectly formatted."
 }
 ```
+## Deleting a Post -- /api/posts/post_id
+A post can be deleted via a DELETE request. If the delete is successful it will return:
+```
+{
+	"query": "deletePost",
+	"success": True,
+	"message": 'Deleted post with id ___ and ___ comments"
+}
+```
+If the post cannot be found, a 404 is returned.
+
 ## Getting all Posts visible for the authenticated user -- /api/author/posts
 Getting a list of all Posts visible for the currently authenticated user can be done by sending a GET request to `/api/author/posts`. Authentication is done currently by HTTP Basic Auth, using an author's displayName and password to log in (like on the site). If properly authenticated, it will return a list of all public posts on the server, all posts made by the author that has authenticated, and any posts marked as private but shared with the author. If the user is not authenticated, we return a list of public posts. This is formatted the same as `/api/posts`.
 ```
@@ -477,3 +488,53 @@ returns the following along with a 200 OK response code
 }
 ```
 indicating only one of the authors that was asked about was friends with the specified author.
+
+## Checking if two authors are friends -- /api/author/author1_uuid/friends/author2_id
+Given two authors, author1 and author2, returns whether or not they are friends with a response formatted like:
+```
+{	"query":"friends",
+        "authors":[
+            "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+            "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
+        ],
+        "friends": true
+}
+```
+with a 200 OK.
+
+This is done via a GET request to `/api/author/[1]/friends/[2]` where `[1]` and `[2]` are the following:
+* [1] is the UUID of the first author. This means we take the id of the first author, which is a full url, and strip everything except for the UUID of the author. For example, `http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013` will be stripped to `de305d54-75b4-431b-adb2-eb6b9e546013`
+* [2] is the ID of the second author, **NOT** UUID. The HTTP header (http://) **MUST** be removed. For example,
+`http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891` will be stripped to `127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891`
+
+Failure to format in this way will not return the desired response. If the two authors are not friends, the response above will look identical, but `friends` will be set to False.
+
+## Sending a friend request -- /api/friendrequest
+Sending a friend request can be done via a POST to /api/friendrequest with the following format:
+```
+{
+	"query":"friendrequest",
+	"author": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Greg Johnson"
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	},
+	"friend": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Lara Croft",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+
+	}
+}
+```
+where we are sending a friend request to Lara Croft on behalf of Greg Johnson. If a friend request does not already exist, the following response with a 200 OK will be sent:
+```
+{
+    "query": "friendrequest",
+    "success": True,
+    "message": "Friend request to Lara Croft has been sent"
+}
+```
+If the body is incorrectly formatted, or the users are friends/the friend request is already stored in the system, a similar response indicating that it has failed will be sent along with an appropriate reason along with a 400 status code.
