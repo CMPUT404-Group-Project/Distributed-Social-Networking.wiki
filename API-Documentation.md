@@ -538,3 +538,22 @@ where we are sending a friend request to Lara Croft on behalf of Greg Johnson. I
 }
 ```
 If the body is incorrectly formatted, or the users are friends/the friend request is already stored in the system, a similar response indicating that it has failed will be sent along with an appropriate reason along with a 400 status code.
+
+# Author
+## Getting an author -- /api/author/author_uuid
+Sending a GET request to `/api/author/{author_uuid}` will return a 200 status code and the author object serialized as JSON:
+```
+{
+    "author": {
+        "id": "http://127.0.0.1:8000/author/b1c7bfb6d6b947c8ac3aaa219d72cce4",
+        "displayName": "FrankAuthorson",
+        "firstName": "Frank",
+        "lastName": "Authorson",
+        "email": "frankauthorson@gmail.com",
+        "url": "http://127.0.0.1:8000/author/b1c7bfb6d6b947c8ac3aaa219d72cce4",
+        "host": "http://127.0.0.1:8000/",
+        "github": ""
+    }
+}
+```
+Sending a request with a nonexistent UUID will return a 404.
