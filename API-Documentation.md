@@ -434,7 +434,7 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c
 
 **Methods**: GET, POST
 
-**Details**: Returns a paginated list of Comments for the specified post.
+**Details**: Returns a paginated list of Comments for the specified post, and allows for creating new comments.
 
 **Parameters**: `page` for page number, `size` for page size
 
@@ -533,6 +533,200 @@ Along with different status codes and messages:
 | 400 | Body is incorrectly formatted. | Body is not formatted as specified. |
 | 400 | Must be of type application/json. | Content-Type was not set to application/json. |
 | 403 | Comment ID already exists. | Comment ID is already in use. |
+
+</p>
+</details>
+
+-----
+
+# Friends
+**URL**: `http://dsnfof.herokuapp.com/api/author/{author_uuid}/friends`
+
+**Methods**: GET, POST
+
+**Details**: Returns a list of the author's friends, and allows confirmation as to which in a list of authors is friends with that author.
+
+**Parameters**: None
+
+**Basic Auth Required**: None required.
+<details>
+<summary><strong>GET Details</strong> </summary>
+<p>
+
+Sending a GET to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2/friends` returns a 200 with
+```
+{
+    "query": "friends",
+    "authors": [
+        "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83"
+    ]
+}
+```
+A 404 is sent if the author does not exist.
+
+</p>
+</details>
+
+<details>
+<summary><strong>POST Details</strong> </summary>
+<p>
+
+A POST to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2/friends` with a body formatted like:
+```
+{
+	"query":"friends",
+	"author":"http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+	"authors": [
+	    "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+	    "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
+
+        ]
+}
+```
+will return a response formatted like the following along with a 200
+```
+{
+    "query": "friends",
+    "author": "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+    "authors": [
+        "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
+    ]
+}
+```
+
+</p>
+</details>
+
+-----
+**URL**: `http://dsnfof.herokuapp.com/api/author/{author1_uuid}/friends/{full_author2_id}`
+
+**Methods**: GET
+
+**Details**: Returns a boolean response detailing if two authors are friends.
+
+**Parameters**: None
+
+**Basic Auth Required**: None required.
+<details>
+<summary><strong>GET Details</strong> </summary>
+<p>
+
+Given a first author `http://dsnfof.herokuapp.com/author/de305d54-75b4-431b-adb2-eb6b9e546013` and a second author `http://dsnfof.herokuapp.com/author/ae345d54-75b4-431b-adb2-fb6b9e547891`, a GET request to `http://dsnfof.herokuapp.com/api/author/de305d54-75b4-431b-adb2-eb6b9e546013/friends/dsnfof.herokuapp.com/author/ae345d54-75b4-431b-adb2-fb6b9e547891` will return with a 200 OK:
+
+```
+{	"query":"friends",
+        "authors":[
+            "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+            "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
+        ],
+        "friends": true
+}
+```
+Or a similar response with `friends `set to `false` if they are not friends.
+A 404 will be returned if either author cannot be found.
+
+</p>
+</details>
+
+-----
+
+**URL**: `http://dsnfof.herokuapp.com/api/author/{author_uuid}/friendrequest`
+
+**Methods**: POST
+
+**Details**: Sends a friend request to the author. If the author initiating the request is not already in the database, they are added to it.
+
+**Parameters**: None
+
+**Basic Auth Required**: YES, either local user credentials or server credentials.
+<details>
+<summary><strong>POST Details</strong> </summary>
+<p>
+
+Sending a POST to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2/friendrequest` with a body formatted like
+```
+{
+	"query":"friendrequest",
+	"author": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Greg Johnson"
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	},
+	"friend": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Lara Croft",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+
+	}
+}
+```
+while authenticated as a registered third party site or a local user will send a friend request from author to friend. A response will be returned with a 200, formatted like
+```
+{
+    "query": "friendrequest",
+    "success": True,
+    "message": "Friend request to Lara Croft has been sent"
+}
+```
+if the request was successfully sent. 
+
+If the request was not successful, a message similar to the following will be sent:
+```
+{
+    "query": "friendrequest",
+    "success": false,
+    "message": "Body is incorrectly formatted."
+}
+```
+With the following status codes and error messages:
+| Status Code | Message | Reason |
+|-----------|-----------|----|
+| 400 | Body is incorrectly formatted. | Body is not formatted as specified. |
+| 400 | Must be of type application/json. | Content-Type was not set to application/json. |
+| 400 | ___ is already friends with ___. | They are already friends, so the request was not sent. |
+| 400 | ___ has already sent a friend request to ___ | A friend request was already sent. |
+| 400 | User sending the request does not exist. | The user sending the request does not exist, when you are logged in as a local author. |
+| 401 | Authentication is required for this endpoint. | You must authenticate as either a server or a user. |
+| 401 | You cannot send a friend request on behalf of another service. | The friend request sender did not match your server's host address.|
+| 401 | You cannot send a friend request on behalf of another user. | The user sending the request does not match the user in the body. |
+
+</p>
+</details>
+
+-----
+
+# Author
+**URL**: `http://dsnfof.herokuapp.com/api/author/{author_uuid}`
+
+**Methods**: GET
+
+**Details**: Returns a serialized version of the author.
+
+**Parameters**: None
+
+**Basic Auth Required**: None required.
+<details>
+<summary><strong>GET Details</strong> </summary>
+<p>
+
+Sending a GET to `https://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2` will return with a 200 the following response
+```
+{
+    "author": {
+        "id": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "displayName": "FrankAuthorson",
+        "firstName": "Frank",
+        "lastName": "Authorson",
+        "email": "frankauthorson@gmail.com",
+        "url": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "host": "http://dsnfof.herokuapp.com/",
+        "github": ""
+    }
+}
+```
+A 404 will be sent if the author does not exist.
 
 </p>
 </details>
