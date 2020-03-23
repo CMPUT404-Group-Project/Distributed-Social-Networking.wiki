@@ -634,7 +634,7 @@ A 404 will be returned if either author cannot be found.
 
 **Methods**: POST
 
-**Details**: Sends a friend request to the author. If the author initiating the request is not already in the database, they are added to it.
+**Details**: Sends a friend request to the author. If the author initiating the request is not already in the database, they are added to it. If the author being sent the friend request is already following the author who sent it (AKA a friend request has already been sent the other way), the two authors will be made friends.
 
 **Parameters**: None
 
@@ -670,7 +670,14 @@ while authenticated as a registered third party site or a local user will send a
     "message": "Friend request to Lara Croft has been sent"
 }
 ```
-if the request was successfully sent. 
+if the request was successfully sent. If the author being sent the request is already following the author who sent it, the two will be made friends and along with a 200 the following confirmation will be sent:
+```
+{
+    "query": "friendrequest",
+    "success": True,
+    "message": "Confirmation accepted, Lara Croft and Greg Johnson are now friends."
+}
+```
 
 If the request was not successful, a message similar to the following will be sent:
 ```
