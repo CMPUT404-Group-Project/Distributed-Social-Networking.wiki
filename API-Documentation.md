@@ -630,7 +630,7 @@ A 404 will be returned if either author cannot be found.
 
 -----
 
-**URL**: `http://dsnfof.herokuapp.com/api/author/{author_uuid}/friendrequest`
+**URL**: `http://dsnfof.herokuapp.com/api/friendrequest`
 
 **Methods**: POST
 
@@ -643,7 +643,7 @@ A 404 will be returned if either author cannot be found.
 <summary><strong>POST Details</strong> </summary>
 <p>
 
-Sending a POST to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2/friendrequest` with a body formatted like
+Sending a POST to `http://dsnfof.herokuapp.com/api/friendrequest` with a body formatted like
 ```
 {
 	"query":"friendrequest",
