@@ -704,6 +704,8 @@ With the following status codes and error messages:
 
 -----
 
+# Authors
+
 **URL**: `http://dsnfof.herokuapp.com/api/author`
 
 **Methods**: GET
