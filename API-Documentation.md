@@ -704,7 +704,44 @@ With the following status codes and error messages:
 
 -----
 
-# Author
+**URL**: `http://dsnfof.herokuapp.com/api/author`
+
+**Methods**: GET
+
+**Details**: Returns a JSON of all local authors (serialized).
+
+**Parameters**: None
+
+**Basic Auth Required**: YES, either local user credentials or server credentials.
+<details>
+<summary><strong>GET Details</strong> </summary>
+<p>
+
+Sending a GET to `https://dsnfof.herokuapp.com/api/author` will return with a 200 the following response
+```
+  {
+        "id": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "host": "http://dsnfof.herokuapp.com/",
+        "displayName": "FrankAuthorson",
+        "url": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "github": ""
+  },
+  {
+        "id": "http://dsnfof.herokuapp.com/author/e773e5d5e2604dd7a99deb698b05fecc",
+        "host": "http://dsnfof.herokuapp.com/",
+        "displayName": "Bob",
+        "url": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "github": ""
+  }
+```
+A 401 will be returned if no authentication or incorrect authentication information is sent.
+
+</p>
+</details>
+
+---
+
+# Specific Author
 **URL**: `http://dsnfof.herokuapp.com/api/author/{author_uuid}`
 
 **Methods**: GET
