@@ -721,6 +721,7 @@ With the following status codes and error messages:
 
 Sending a GET to `https://dsnfof.herokuapp.com/api/author` will return with a 200 the following response
 ```
+[
   {
         "id": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
         "host": "http://dsnfof.herokuapp.com/",
@@ -735,6 +736,7 @@ Sending a GET to `https://dsnfof.herokuapp.com/api/author` will return with a 20
         "url": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
         "github": ""
   }
+]
 ```
 A 401 will be returned if no authentication or incorrect authentication information is sent.
 
