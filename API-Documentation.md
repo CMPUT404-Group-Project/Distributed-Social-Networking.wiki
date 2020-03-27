@@ -256,6 +256,32 @@ with various status codes and messages depending on the error.
 | 400 | Must be of type application/json. | Content-Type was not set to application/json. |
 | 403 | Post ID already exists. | There already exists a Post at this URI, updating should be done via PUT. |
 
+POSTing also supports FOAF verification queries. POSTing a body formatted like:
+```
+{
+	"query": "getPost",
+	"postid": "6c87f306-1f73-4e70-bd47-294ba0fbd013",
+	"url": "http://dsnfof.herokuapp.com/api/posts/6c87f306-1f73-4e70-bd47-294ba0fbd013",
+	"author":{
+		"id": "http://dsnfof-test.herokuapp.com/author/975d15d125a94e2490311d1a858a64b1",
+		"host": "http://dsnfof-test.herokuapp.com/",
+		"displayName": "AndersTest",
+		"url": "http://dsnfof-test.herokuapp.com/author/975d15d125a94e2490311d1a858a64b1"
+	},
+	"friends":[
+		"http://dsnfof-shadow.herokuapp.com/author/e3b6859caf0e4262b476087e9c3b1391"	
+	]
+	
+}
+```
+will return the requested Post if the user is able to see it. It will query those friends on other servers to determine if there is a FOAF connection.
+
+If it fails, it can return the same results as the previous POST example, as well as:
+| Status Code | Message | Reason |
+|-----------|-----------|----|
+| 500 | Post could not be retrieved. Failure in verifying FOAF. | Parsing external servers for FOAF verification has failed. | 
+| 403 | You are not authenticated to see this post. | If the user is not able to see the post. |
+
 </p>
 </details>
 
