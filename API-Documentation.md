@@ -533,6 +533,7 @@ Along with different status codes and messages:
 | 400 | Body is incorrectly formatted. | Body is not formatted as specified. |
 | 400 | Must be of type application/json. | Content-Type was not set to application/json. |
 | 403 | Comment ID already exists. | Comment ID is already in use. |
+| 403 | This node is not authorized to post comments on this server. | The author who is commenting is hosted by a node that is not authorized to post on this server. |
 
 </p>
 </details>
