@@ -1,5 +1,5 @@
 # Posts
-**URL**: `https://dsnfof.herokuapp.com/api/posts`
+**URL**: `http://dsnfof.herokuapp.com/api/posts`
 
 **Methods**: GET
 
@@ -469,7 +469,7 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c
 <summary><strong>GET Details</strong> </summary>
 <p>
 
-A GET sent to `https://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7/comments` will return with a 200
+A GET sent to `http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7/comments` will return with a 200
 
 ```
 {
@@ -516,7 +516,7 @@ A GET sent to `https://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-45
 <summary><strong>POST Details</strong> </summary>
 <p>
 
-A POST to `https://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7/comments` with a body formatted like
+A POST to `http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7/comments` with a body formatted like
 ```
 {
 	"query": "addComment",
@@ -524,9 +524,9 @@ A POST to `https://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354
 	"comment":{
 	    "author": {
                 "id": "e078371297894d2ea477c121a1f1d21d",
-                "host": "https://dsnfof.herokuapp.com/",
+                "host": "http://dsnfof.herokuapp.com/",
                 "displayName": "newauthor",
-                "url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "url": "http://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
                 "github": ""
             },
 	   "comment":"Sick Olde English",
@@ -604,7 +604,7 @@ A POST to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774
 	"query":"friends",
 	"author":"http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
 	"authors": [
-	    "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+	    "http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
 	    "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
 
         ]
@@ -614,7 +614,7 @@ will return a response formatted like the following along with a 200
 ```
 {
     "query": "friends",
-    "author": "https://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+    "author": "http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
     "authors": [
         "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
     ]
@@ -746,7 +746,7 @@ With the following status codes and error messages:
 <summary><strong>GET Details</strong> </summary>
 <p>
 
-Sending a GET to `https://dsnfof.herokuapp.com/api/author` will return with a 200 the following response
+Sending a GET to `http://dsnfof.herokuapp.com/api/author` will return with a 200 the following response
 ```
 [
   {
@@ -786,7 +786,7 @@ A 401 will be returned if no authentication or incorrect authentication informat
 <summary><strong>GET Details</strong> </summary>
 <p>
 
-Sending a GET to `https://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2` will return with a 200 the following response
+Sending a GET to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2` will return with a 200 the following response
 ```
 {
     "author": {
