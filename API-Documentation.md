@@ -23,16 +23,16 @@
     "posts": [
         {
             "title": "Jim's Third Public Post",
-            "source": "http://dsnfof.herokuapp.com/posts/c93a6b14-ee08-43af-bd41-623c6bbcc199",
-            "origin": "http://dsnfof.herokuapp.com/posts/c93a6b14-ee08-43af-bd41-623c6bbcc199",
+            "source": "http://dsnfof.herokuapp.com/api/posts/c93a6b14-ee08-43af-bd41-623c6bbcc199",
+            "origin": "http://dsnfof.herokuapp.com/api/posts/c93a6b14-ee08-43af-bd41-623c6bbcc199",
             "description": "This is my third public post!",
             "contentType": "text/plain",
             "content": "A New public post!",
             "author": {
-                "id": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
-                "host": "http://dsnfof.herokuapp.com/",
+                "id": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
+                "host": "http://dsnfof.herokuapp.com/api/",
                 "displayName": "JimAuthorson",
-                "url": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
+                "url": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
                 "github": ""
             },
             "categories": [
@@ -69,7 +69,7 @@
 <summary><strong>GET Details</strong> </summary>
 <p>
 
-`http://dsnfof.herokuapp.com/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7`, authenticated with Basic Auth either as a local Author with permissions to see the post or as an external server with users who have permissions to see the post, returns
+`http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7`, authenticated with Basic Auth either as a local Author with permissions to see the post or as an external server with users who have permissions to see the post, returns
 ```
 {
     "query": "posts",
@@ -78,16 +78,16 @@
     "posts": [
         {
             "title": "First Post",
-            "source": "http://dsnfof.herokuapp.com/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
-            "origin": "http://dsnfof.herokuapp.com/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
+            "source": "http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
+            "origin": "http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
             "description": "Testing Posts",
             "contentType": "text/plain",
             "content": "This is my first post for CMPUT 404 project!\r\n\r\nEdit: Thanks for the gold!",
             "author": {
-                "id": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
-                "host": "http://dsnfof.herokuapp.com/",
+                "id": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "host": "http://dsnfof.herokuapp.com/api/",
                 "displayName": "Ken",
-                "url": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "url": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
                 "github": ""
             },
             "categories": [
@@ -103,10 +103,10 @@
             "comments": [
                 {
                     "author": {
-                        "id": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
-                        "host": "http://dsnfof.herokuapp.com/",
+                        "id": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
+                        "host": "http://dsnfof.herokuapp.com/api/",
                         "displayName": "JimAuthorson",
-                        "url": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
+                        "url": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
                         "github": ""
                     },
                     "comment": "Sick!",
@@ -116,10 +116,10 @@
                 },
                 {
                     "author": {
-                        "id": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
-                        "host": "http://dsnfof.herokuapp.com/",
+                        "id": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                        "host": "http://dsnfof.herokuapp.com/api/",
                         "displayName": "Ken",
-                        "url": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                        "url": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
                         "github": ""
                     },
                     "comment": "Very cool",
@@ -152,10 +152,10 @@ A PUT to `http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b7
 	"query": "updatePost",
 	"post":{
 		"author": {
-                	"id": "e078371297894d2ea477c121a1f1d21d",
-                	"host": "https://dsnfof.herokuapp.com/",
+                	"id": "https://dsnfof.herokuapp.com/api/author/e078371297894d2ea477c121a1f1d21d",
+                	"host": "https://dsnfof.herokuapp.com/api/",
                 	"displayName": "newauthor",
-                	"url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                	"url": "https://dsnfof.herokuapp.com/api/author/e078371297894d2ea477c121a1f1d21d",
                 	"github": ""
             	},
 		"title": "This UPDATED one was made via a post!",
@@ -211,7 +211,7 @@ A POST to `http://dsnfof.herokuapp.com/api/posts/8bc45229-6c84-4ddd-9f72-6a2b705
 	"query": "addPost",
 	"post":{
 		"author": {
-                	"id": "e078371297894d2ea477c121a1f1d21d",
+                	"id": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
                 	"host": "https://dsnfof.herokuapp.com/",
                 	"displayName": "newauthor",
                 	"url": "https://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
@@ -263,13 +263,13 @@ POSTing also supports FOAF verification queries. POSTing a body formatted like:
 	"postid": "6c87f306-1f73-4e70-bd47-294ba0fbd013",
 	"url": "http://dsnfof.herokuapp.com/api/posts/6c87f306-1f73-4e70-bd47-294ba0fbd013",
 	"author":{
-		"id": "http://dsnfof-test.herokuapp.com/author/975d15d125a94e2490311d1a858a64b1",
-		"host": "http://dsnfof-test.herokuapp.com/",
+		"id": "http://dsnfof-test.herokuapp.com/api/author/975d15d125a94e2490311d1a858a64b1",
+		"host": "http://dsnfof-test.herokuapp.com/api/",
 		"displayName": "AndersTest",
-		"url": "http://dsnfof-test.herokuapp.com/author/975d15d125a94e2490311d1a858a64b1"
+		"url": "http://dsnfof-test.herokuapp.com/api/author/975d15d125a94e2490311d1a858a64b1"
 	},
 	"friends":[
-		"http://dsnfof-shadow.herokuapp.com/author/e3b6859caf0e4262b476087e9c3b1391"	
+		"http://dsnfof-shadow.herokuapp.com/api/author/e3b6859caf0e4262b476087e9c3b1391"	
 	]
 	
 }
@@ -328,16 +328,16 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/posts?size=1&page=1`, a
     "posts": [
         {
             "title": "First Post",
-            "source": "http://dsnfof.herokuapp.com/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
-            "origin": "http://dsnfof.herokuapp.com/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
+            "source": "http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
+            "origin": "http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
             "description": "Testing Posts",
             "contentType": "text/plain",
             "content": "This is my first post for CMPUT 404 project!\r\n\r\nEdit: Thanks for the gold!",
             "author": {
-                "id": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
-                "host": "http://dsnfof.herokuapp.com/",
+                "id": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "host": "http://dsnfof.herokuapp.com/api/",
                 "displayName": "Ken",
-                "url": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "url": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
                 "github": ""
             },
             "categories": [
@@ -353,10 +353,10 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/posts?size=1&page=1`, a
             "comments": [
                 {
                     "author": {
-                        "id": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
-                        "host": "http://dsnfof.herokuapp.com/",
+                        "id": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
+                        "host": "http://dsnfof.herokuapp.com/api/",
                         "displayName": "JimAuthorson",
-                        "url": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
+                        "url": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
                         "github": ""
                     },
                     "comment": "Sick!",
@@ -396,16 +396,16 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c
     "posts": [
         {
             "title": "First Post",
-            "source": "http://dsnfof.herokuapp.com/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
-            "origin": "http://dsnfof.herokuapp.com/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
+            "source": "http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
+            "origin": "http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b72fd7",
             "description": "Testing Posts",
             "contentType": "text/plain",
             "content": "This is my first post for CMPUT 404 project!\r\n\r\nEdit: Thanks for the gold!",
             "author": {
-                "id": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
-                "host": "http://dsnfof.herokuapp.com/",
+                "id": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "host": "http://dsnfof.herokuapp.com/api/",
                 "displayName": "Ken",
-                "url": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "url": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
                 "github": ""
             },
             "categories": [
@@ -434,10 +434,10 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c
                 },
                 {
                     "author": {
-                        "id": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
-                        "host": "http://dsnfof.herokuapp.com/",
+                        "id": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                        "host": "http://dsnfof.herokuapp.com/api/",
                         "displayName": "Ken",
-                        "url": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                        "url": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
                         "github": ""
                     },
                     "comment": "Very cool",
@@ -479,10 +479,10 @@ A GET sent to `http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453
     "comments": [
         {
             "author": {
-                "id": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
-                "host": "http://dsnfof.herokuapp.com/",
+                "id": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
+                "host": "http://dsnfof.herokuapp.com/api/",
                 "displayName": "JimAuthorson",
-                "url": "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83",
+                "url": "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83",
                 "github": ""
             },
             "comment": "Sick!",
@@ -493,10 +493,10 @@ A GET sent to `http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453
         },
         {
             "author": {
-                "id": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
-                "host": "http://dsnfof.herokuapp.com/",
+                "id": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "host": "http://dsnfof.herokuapp.com/api/",
                 "displayName": "Ken",
-                "url": "http://dsnfof.herokuapp.com/author/51bc8e3413ea4e62a6ab93c58032bfd1",
+                "url": "http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c58032bfd1",
                 "github": ""
             },
             "comment": "Very cool",
@@ -523,10 +523,10 @@ A POST to `http://dsnfof.herokuapp.com/api/posts/1f7fc834-4fa1-45f8-89cd-453354b
 	"post":"http://whereitcamefrom.com/posts/zzzzz",
 	"comment":{
 	    "author": {
-                "id": "e078371297894d2ea477c121a1f1d21d",
-                "host": "http://dsnfof.herokuapp.com/",
+                "id": "http://dsnfof.herokuapp.com/api/author/e078371297894d2ea477c121a1f1d21d",
+                "host": "http://dsnfof.herokuapp.com/api/",
                 "displayName": "newauthor",
-                "url": "http://dsnfof.herokuapp.com/author/e078371297894d2ea477c121a1f1d21d",
+                "url": "http://dsnfof.herokuapp.com/api/author/e078371297894d2ea477c121a1f1d21d",
                 "github": ""
             },
 	   "comment":"Sick Olde English",
@@ -585,7 +585,7 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf23
 {
     "query": "friends",
     "authors": [
-        "http://dsnfof.herokuapp.com/author/71eedd37451648b79e72599a18460c83"
+        "http://dsnfof.herokuapp.com/api/author/71eedd37451648b79e72599a18460c83"
     ]
 }
 ```
@@ -602,9 +602,9 @@ A POST to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774
 ```
 {
 	"query":"friends",
-	"author":"http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+	"author":"http://dsnfof.herokuapp.com/api/author/33ea66ee996341fdb63cb519b269eadf",
 	"authors": [
-	    "http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+	    "http://dsnfof.herokuapp.com/api/author/33ea66ee996341fdb63cb519b269eadf",
 	    "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
 
         ]
@@ -614,7 +614,7 @@ will return a response formatted like the following along with a 200
 ```
 {
     "query": "friends",
-    "author": "http://dsnfof.herokuapp.com/33ea66ee996341fdb63cb519b269eadf",
+    "author": "http://dsnfof.herokuapp.com/api/author/33ea66ee996341fdb63cb519b269eadf",
     "authors": [
         "http://127.0.0.1:8000/author/5696079aa70548a38d4da0c2b92b944c"
     ]
@@ -638,13 +638,13 @@ will return a response formatted like the following along with a 200
 <summary><strong>GET Details</strong> </summary>
 <p>
 
-Given a first author `http://dsnfof.herokuapp.com/author/de305d54-75b4-431b-adb2-eb6b9e546013` and a second author `http://dsnfof.herokuapp.com/author/ae345d54-75b4-431b-adb2-fb6b9e547891`, a GET request to `http://dsnfof.herokuapp.com/api/author/de305d54-75b4-431b-adb2-eb6b9e546013/friends/dsnfof.herokuapp.com/author/ae345d54-75b4-431b-adb2-fb6b9e547891` will return with a 200 OK:
+Given a first author `http://dsnfof.herokuapp.com/api/author/de305d54-75b4-431b-adb2-eb6b9e546013` and a second author `http://dsnfof.herokuapp.com/api/author/ae345d54-75b4-431b-adb2-fb6b9e547891`, a GET request to `http://dsnfof.herokuapp.com/api/author/de305d54-75b4-431b-adb2-eb6b9e546013/friends/dsnfof.herokuapp.com/api/author/ae345d54-75b4-431b-adb2-fb6b9e547891` will return with a 200 OK:
 
 ```
 {	"query":"friends",
         "authors":[
-            "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-            "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
+            "http://127.0.0.1:5454/author/api/de305d54-75b4-431b-adb2-eb6b9e546013",
+            "http://127.0.0.1:5454/author/api/ae345d54-75b4-431b-adb2-fb6b9e547891"
         ],
         "friends": true
 }
@@ -750,17 +750,17 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author` will return with a 200
 ```
 [
   {
-        "id": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
-        "host": "http://dsnfof.herokuapp.com/",
+        "id": "http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "host": "http://dsnfof.herokuapp.com/api/",
         "displayName": "FrankAuthorson",
-        "url": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "url": "http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2",
         "github": ""
   },
   {
-        "id": "http://dsnfof.herokuapp.com/author/e773e5d5e2604dd7a99deb698b05fecc",
-        "host": "http://dsnfof.herokuapp.com/",
+        "id": "http://dsnfof.herokuapp.com/api/author/e773e5d5e2604dd7a99deb698b05fecc",
+        "host": "http://dsnfof.herokuapp.com/api/",
         "displayName": "Bob",
-        "url": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "url": "http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2",
         "github": ""
   }
 ]
@@ -790,13 +790,13 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf23
 ```
 {
     "author": {
-        "id": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "id": "http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2",
         "displayName": "FrankAuthorson",
         "firstName": "Frank",
         "lastName": "Authorson",
         "email": "frankauthorson@gmail.com",
-        "url": "http://dsnfof.herokuapp.com/author/fae79c5c18fa400b8c1bf232e7b774b2",
-        "host": "http://dsnfof.herokuapp.com/",
+        "url": "http://dsnfof.herokuapp.com/api/author/fae79c5c18fa400b8c1bf232e7b774b2",
+        "host": "http://dsnfof.herokuapp.com/api/",
         "github": ""
     }
 }
