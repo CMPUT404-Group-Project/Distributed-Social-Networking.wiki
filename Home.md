@@ -18,5 +18,9 @@ Ken Li
 ## Coding Standards & Best Practices
 See [Coding Standards & Best Practices](https://github.com/CMPUT404-Group-Project/Distributed-Social-Networking/wiki/Coding-Standards-&-Best-Practices)
 
+## AJAX Documentation
+
+See [AJAX Documentation](https://github.com/CMPUT404-Group-Project/Distributed-Social-Networking/wiki/AJAX-Documentation)
+
 ## API Documentation 
 See [API Documentation](https://github.com/CMPUT404-Group-Project/Distributed-Social-Networking/wiki/API-Documentation)
