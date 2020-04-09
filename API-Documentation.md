@@ -132,7 +132,7 @@
     ]
 }
 ```
-If the user/server is not authorized to see this post, it will return along with a 401:
+If the user is not authorized to see this post, it will return along with a 401:
 ```
 {
     "query": "posts",
@@ -464,7 +464,7 @@ Sending a GET to `http://dsnfof.herokuapp.com/api/author/51bc8e3413ea4e62a6ab93c
 
 **Parameters**: `page` for page number, `size` for page size
 
-**Basic Auth Required**: None CURRENTLY, Auth will be optional in the future.
+**Basic Auth Required**: Getting does not require auth, but posting a comment requires a node to authenticate.
 <details>
 <summary><strong>GET Details</strong> </summary>
 <p>
@@ -721,10 +721,14 @@ With the following status codes and error messages:
 | 400 | Must be of type application/json. | Content-Type was not set to application/json. |
 | 400 | ___ is already friends with ___. | They are already friends, so the request was not sent. |
 | 400 | ___ has already sent a friend request to ___ | A friend request was already sent. |
-| 400 | User sending the request does not exist. | The user sending the request does not exist, when you are logged in as a local author. |
+| 422 | User sending the request does not exist. | The user sending the request does not exist, when you are logged in as a local author. |
 | 401 | Authentication is required for this endpoint. | You must authenticate as either a server or a user. |
 | 401 | You cannot send a friend request on behalf of another service. | The friend request sender did not match your server's host address.|
 | 401 | You cannot send a friend request on behalf of another user. | The user sending the request does not match the user in the body. |
+| 422 | The friend specified in the request body does not exist. | The author being sent the request does not exist. |
+| 422 | Author in the request body cannot be deserialized. | We could not parse the author sending the request. |
+| 403 | If you are sending friend requests from this server you should be logged in as a user. | If both authors originate from this server, and a user on the site is not authenticated. |
+
 
 </p>
 </details>
